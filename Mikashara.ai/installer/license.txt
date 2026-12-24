@@ -1,0 +1,24 @@
+MIKASHARA.AI SOFTWARE USER AGREEMENT
+Version 1.1.0 - December 2026
+
+Please read this agreement before installing Mikashara.ai. Selecting "I Agree" permits the installer to continue. If you do not agree, cancel the installation.
+
+1. SOFTWARE AND USE
+Mikashara.ai is a locally installed document organization and research aid. You may install and use one copy for your own lawful work. You are responsible for the documents you upload and for complying with the rights, duties, and confidentiality obligations that apply to them.
+
+2. LOCAL DATA AND THIRD-PARTY COMPONENTS
+The application stores account records, uploaded documents, and indexes on your computer. The installation folder can be chosen during setup. User data is stored separately in your Windows user profile and may remain after uninstalling. AI features require a separately installed Ollama service and models. OCR of scanned PDFs may require Tesseract. Those components have their own terms.
+
+3. AI OUTPUT AND LEGAL MATERIAL
+Answers can be incomplete or incorrect. Included statute excerpts are limited reference material and may be outdated. Verify citations, legal text, and conclusions against current official sources. The software does not provide professional legal advice or create a professional-client relationship.
+
+4. SECURITY AND BACKUPS
+Protect access to your Windows account and keep appropriate backups. The application does not currently encrypt its local files or databases at rest. Do not use it for confidential client material until your organization has assessed its security and retention requirements.
+
+5. NO GUARANTEE
+The software is provided as available, without a promise that it will be uninterrupted, error-free, or suitable for a particular legal matter, to the extent permitted by applicable law. Nothing in this agreement removes rights that cannot lawfully be excluded.
+
+6. CHANGES AND REMOVAL
+You may uninstall the application through Windows. Uninstalling does not automatically erase your local case data. Review and delete that data separately if you no longer need it.
+
+This agreement is a project draft and should be reviewed by qualified counsel before public distribution.

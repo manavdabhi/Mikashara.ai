@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+dist/
+dist-backend/
+build/
+build-backend/
+release/
+*.log
+__pycache__/
+*.pyc
+.env
+smoke-data/

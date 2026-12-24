@@ -1,89 +1,117 @@
-# Mitakshara.ai
+<div align="center">
 
-An offline, privacy-preserving legal document question-answering and statute cross-referencing assistant powered by FastAPI, LangChain, ChromaDB, Streamlit, and Ollama.
+<img src="Mikashara.ai/assets/logo.png" width="88" alt="Mikashara.ai scales and book logo">
 
----
+# Mikashara.ai
 
-## Features
+**A Windows workspace for asking questions about legal PDFs and checking the pages behind each answer.**
 
-- **100% Privacy-Preserving & Offline:** Runs completely locally using Ollama and persistent ChromaDB. Client files and legal documents never leave your machine.
-- **Dynamic Ollama Model Selection:** Choose any locally installed LLM and embedding model directly from the **Settings** page — no hardcoded model lock-in.
-- **Grounded Legal Citations:** Responses cite exact document passages with `[Document: filename, Page: X]` references and source previews.
-- **Statute Cross-Reference & Reverse Search:** Pre-seeded with key Indian and commercial statutes (Indian Contract Act 1872, Arbitration & Conciliation Act 1996, Information Technology Act 2000, Specific Relief Act 1963).
-- **Clause-Aware Chunking & OCR Fallback:** Detects legal section markers (`Section`, `Article`, `Clause`, `§`) with PyMuPDF and Tesseract OCR fallback for scanned PDFs.
-- **Multi-Page Streamlit UI:**
-  - Dashboard
-  - Upload & Cases
-  - Document Q&A
-  - Statute Cross-Reference
-  - Document Library
-  - Chat History
-  - Settings (Ollama status & model selection)
+[**Download for Windows x64 · v1.2.0**](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe) &nbsp; · &nbsp; [Release notes](https://github.com/manavdabhi/Mikashara.ai/releases/tag/v1.2.0) &nbsp; · &nbsp; [First question](#ask-your-first-question) &nbsp; · &nbsp; [Build from source](#build-from-source)
 
----
+</div>
 
-## Architecture
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/workspace-light.png">
+  <img src="docs/images/workspace-dark.png" alt="Mikashara.ai workspace with a contract review case selected, a question box, and suggested research prompts">
+</picture>
 
-```
-User (Streamlit UI)  ──▶  FastAPI Backend (REST API)
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼                                               ▼
-RAG Pipeline (ChromaDB + SQLite)             LangChain (LCEL QA Chain)
-        │                                               │
-        └───────────────────────┬───────────────────────┘
-                                ▼
-                   Local Ollama Server
-     (Selectable LLM & Embedding Models via Settings)
-```
+## What's new in 1.2
 
----
+The question box is now the home screen. Choose a case, attach a PDF and start with a question in your own words. The current case, statute toggle and selected model are visible as you type.
 
-## Setup & Execution
+- **Start with a draft.** Choose *Summarize*, *Find deadlines* or *Review obligations*, then edit the question before sending it.
+- **Check an answer.** Expand a citation to read the passage and page number. Open **History** to revisit the answer and its sources.
+- **Move between matters.** Switch cases from the question box, use recent cases in the sidebar or press **Ctrl+K** to search cases and tools.
+- **Control the motion.** The animated sphere and ribbons react to the pointer. Pause them from the header, switch themes or use the system reduced-motion setting.
 
-### 1. Prerequisites
+<details>
+<summary><strong>See the new login screen and both workspace themes</strong></summary>
 
-- Python 3.10+ (tested on Python 3.12)
-- [Ollama](https://ollama.com/) installed and running locally
-- Pull at least one chat model and one embedding model, for example:
-  ```bash
-  ollama pull llama3.2
-  ollama pull nomic-embed-text
-  ```
+![Local account sign-in and interactive feature preview](docs/images/login.png)
 
-### 2. Install Dependencies
+| Dark workspace | Light workspace |
+| :---: | :---: |
+| [![Dark workspace](docs/images/workspace-dark.png)](docs/images/workspace-dark.png) | [![Light workspace](docs/images/workspace-light.png)](docs/images/workspace-light.png) |
 
-```bash
-pip install -r requirements.txt
+</details>
+
+## Install on Windows
+
+1. Run [Mikashara.ai-Setup-1.2.0.exe](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe). Review the [user agreement](Mikashara.ai/installer/license.txt), choose the installation folder and finish setup. The installer is unsigned.
+2. Install and start [Ollama for Windows](https://ollama.com/download/windows). The app bundles its Python backend. Ollama and the models are separate downloads.
+3. In PowerShell, download the default chat and embedding models.
+
+```powershell
+ollama pull qwen3:8b
+ollama pull nomic-embed-text
 ```
 
-### 3. Configure Environment (Optional)
+Open **Mikashara.ai** from the desktop or Start menu, create a local account, then check **Settings → Local AI**. If you already have other models, select their installed names and save. The app needs both models for document research. Once downloaded, local models can run offline.
 
-Copy `.env.example` to `.env` and adjust defaults if needed:
+<details>
+<summary>Verify the installer download</summary>
 
-```bash
-cp .env.example .env
+Run this command from the folder containing the installer and compare the output with the [release checksum](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/SHA256SUMS.txt).
+
+```powershell
+Get-FileHash -Algorithm SHA256 ".\Mikashara.ai-Setup-1.2.0.exe"
 ```
 
-You can also switch between any installed Ollama models at runtime inside **Settings**.
+Expected SHA-256 for v1.2.0
 
-### 4. Run the Application
-
-**Backend API:**
-```bash
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
-```
-API docs are available at `http://127.0.0.1:8000/docs`.
-
-**Streamlit Frontend:**
-```bash
-streamlit run app/main_app.py
+```text
+906f86fb674a1e96406dc56b04aaf15cdf2013b5a8c5d0f70a00d9ee3f81c295
 ```
 
-On Windows, you can also launch both with `start.bat`.
+</details>
 
----
+## Ask your first question
 
-## License
+1. Open **Cases → New case** and name it **Contract review**.
+2. Drop a PDF into **Documents**. Wait until the file shows indexed passages.
+3. Choose **Ask about this case** and enter a question such as the one below. Turn **Statutes** off to focus on your documents.
 
-For educational and personal use.
+> How much notice must each party give before terminating the agreement? Quote the clause and cite the page.
+
+4. Press **Enter** to send. Use **Shift+Enter** for another line. Expand the document citation to compare the answer with the passage.
+5. Open **History** and select **Current case only** to see earlier research for this matter.
+
+Use **Statute explorer** to search the included excerpts or paste a provision and find related passages in a case.
+
+## When something needs attention
+
+| What you see | What to check |
+| --- | --- |
+| Ollama offline | Start Ollama on this computer, then refresh the connection in Settings. |
+| Models needed | Run `ollama list` and match both model names in Settings to installed models. |
+| A scanned PDF has little or no text | Install Tesseract OCR, make sure `tesseract` is on your Windows PATH, and restart the app. |
+
+## Local data and legal sources
+
+The desktop app stores documents, indexes, account records and history in the Windows user profile, separately from the installation folder. Local files and databases are **unencrypted at rest**. Use non-confidential documents while evaluating the app. Uninstalling can leave case data on the device.
+
+The statute collection contains a limited set of sample excerpts. Check the cited page, current official law and any legal conclusion before relying on an answer.
+
+## Build from source
+
+The [desktop project](Mikashara.ai/) contains the React interface, Electron launcher, FastAPI backend and Windows installer configuration. The original Streamlit prototype is in the repository root. Use the desktop directory for this release.
+
+With Node.js 22.12+ and Python 3.12 installed, run these commands in PowerShell from the repository root.
+
+```powershell
+cd Mikashara.ai
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm ci
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+npm run dev
+```
+
+See the [desktop build guide](Mikashara.ai/README.md) for packaging instructions.
+
+| Component | Source |
+| --- | --- |
+| React workspace and local animations | [src](Mikashara.ai/src/) |
+| Electron window and desktop API bridge | [desktop](Mikashara.ai/desktop/) |
+| PDF extraction, retrieval and question answering | [backend](Mikashara.ai/backend/) |
+| Windows setup and agreement | [package.json](Mikashara.ai/package.json) · [installer](Mikashara.ai/installer/) |
