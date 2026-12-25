@@ -4,6 +4,8 @@
 
 # Mikashara.ai
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **A Windows workspace for asking questions about legal PDFs and checking the pages behind each answer.**
 
 [**Download for Windows x64 · v1.2.0**](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe) &nbsp; · &nbsp; [Release notes](https://github.com/manavdabhi/Mikashara.ai/releases/tag/v1.2.0) &nbsp; · &nbsp; [First question](#ask-your-first-question) &nbsp; · &nbsp; [Build from source](#build-from-source)
@@ -37,7 +39,7 @@ The question box is now the home screen. Choose a case, attach a PDF and start w
 
 ## Install on Windows
 
-1. Run [Mikashara.ai-Setup-1.2.0.exe](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe). Review the [user agreement](Mikashara.ai/installer/license.txt), choose the installation folder and finish setup. The installer is unsigned.
+1. Run [Mikashara.ai-Setup-1.2.0.exe](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe). Review the [licensing and usage information](Mikashara.ai/installer/license.txt), choose the installation folder and finish setup. The installer is unsigned.
 2. Install and start [Ollama for Windows](https://ollama.com/download/windows). The app bundles its Python backend. Ollama and the models are separate downloads.
 3. In PowerShell, download the default chat and embedding models.
 
@@ -115,3 +117,16 @@ See the [desktop build guide](Mikashara.ai/README.md) for packaging instructions
 | Electron window and desktop API bridge | [desktop](Mikashara.ai/desktop/) |
 | PDF extraction, retrieval and question answering | [backend](Mikashara.ai/backend/) |
 | Windows setup and agreement | [package.json](Mikashara.ai/package.json) · [installer](Mikashara.ai/installer/) |
+
+## Contributors
+
+| Contributor | Contribution |
+| --- | --- |
+| [Manav Dabhi](https://github.com/manavdabhi) | UI development, RAG pipeline, API logic and database selection |
+| [vivekjignesh07-arch](https://github.com/vivekjignesh07-arch) | Remaining project development |
+
+## License
+
+Except where otherwise noted, original project material is licensed under the **[Apache License 2.0](LICENSE)**. See [NOTICE](NOTICE) for contributor attribution. Third-party libraries, datasets, sample media, externally sourced models and map/transit data retain their respective licenses and terms; Apache 2.0 does not relicense those materials.
+
+The desktop installer source includes Apache 2.0 and informational usage notes. Existing published installers are unchanged; rebuild the app to include the updated licensing files.

@@ -1,0 +1,16 @@
+Mikashara.ai
+Copyright 2026 Mikashara.ai contributors
+
+Licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+Project contributor acknowledgments:
+- Manav Dabhi (https://github.com/manavdabhi): UI development, RAG pipeline, API logic and database selection.
+- vivekjignesh07-arch (https://github.com/vivekjignesh07-arch): Remaining project development.
+
+Third-party libraries, datasets, sample media, externally sourced models and
+map/transit data retain their respective licenses and terms. This notice
+does not relicense third-party material.
+
+These attribution notices are informational and do not modify the Apache
+License, Version 2.0.

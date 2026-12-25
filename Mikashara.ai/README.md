@@ -20,8 +20,12 @@ Electron launches the Python service on a loopback port, waits for readiness and
 
 Run `npm run dist:win` in this directory. Vite builds the interface, PyInstaller bundles the local backend, and electron-builder creates the assisted NSIS setup. The Windows packaging hook embeds the application icon before compression.
 
-For v1.2.0 the output is `release/1.2.0/Mikashara.ai-Setup-1.2.0.exe`. The installer includes the [draft agreement](installer/license.txt), installation folder chooser and shortcuts. It is unsigned.
+For v1.2.0 the output is `release/1.2.0/Mikashara.ai-Setup-1.2.0.exe`. Future installer builds include [Apache 2.0 and informational usage notes](installer/license.txt), the repository LICENSE and NOTICE files, the installation folder chooser and shortcuts. It is unsigned.
 
 ## Data storage
 
 Electron passes its user-data directory's `data` subfolder to the backend. This holds account and case databases, uploaded PDFs and document indexes. The files are unencrypted at rest and can remain after uninstalling. Use non-confidential material for testing.
+
+## License and contributors
+
+The desktop application uses the repository's [Apache License 2.0](../LICENSE). See [NOTICE](../NOTICE) and the [project contributor credits](../README.md#contributors).
