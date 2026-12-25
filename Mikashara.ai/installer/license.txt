@@ -6,6 +6,12 @@ reproduced below. The following usage notes are informational; they do not
 restrict or replace the permissions granted by that license.
 
 USAGE NOTES
+PROJECT CONTRIBUTORS
+Manav Dabhi (https://github.com/manavdabhi): UI development, RAG pipeline,
+API logic and database selection.
+vivekjignesh07-arch (https://github.com/vivekjignesh07-arch): Remaining
+project development.
+
 Mikashara.ai is a locally installed document organization and research aid.
 You are responsible for the documents you upload and the rights and
 confidentiality obligations that apply to them.

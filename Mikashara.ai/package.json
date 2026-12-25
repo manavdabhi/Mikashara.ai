@@ -1,6 +1,6 @@
 {
   "name": "mikashara-ai",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Local legal document workspace",
   "main": "desktop/main.cjs",
@@ -31,7 +31,7 @@
     "productName": "Mikashara.ai",
     "afterPack": "desktop/after-pack.cjs",
     "directories": {
-      "output": "release/1.2.0"
+      "output": "release/1.2.1"
     },
     "files": [
       "desktop/**/*",

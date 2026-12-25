@@ -8,7 +8,7 @@
 
 **A Windows workspace for asking questions about legal PDFs and checking the pages behind each answer.**
 
-[**Download for Windows x64 · v1.2.0**](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe) &nbsp; · &nbsp; [Release notes](https://github.com/manavdabhi/Mikashara.ai/releases/tag/v1.2.0) &nbsp; · &nbsp; [First question](#ask-your-first-question) &nbsp; · &nbsp; [Build from source](#build-from-source)
+[**Download for Windows x64 · v1.2.1**](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.1/Mikashara.ai-Setup-1.2.1.exe) &nbsp; · &nbsp; [Release notes](https://github.com/manavdabhi/Mikashara.ai/releases/tag/v1.2.1) &nbsp; · &nbsp; [First question](#ask-your-first-question) &nbsp; · &nbsp; [Build from source](#build-from-source)
 
 </div>
 
@@ -18,6 +18,8 @@
 </picture>
 
 ## What's new in 1.2
+
+**Version 1.2.1** is a licensing update: setup displays Apache 2.0 and contributor credits, and the installed resources include `LICENSE` and `NOTICE`. The research features introduced in 1.2 are unchanged.
 
 The question box is now the home screen. Choose a case, attach a PDF and start with a question in your own words. The current case, statute toggle and selected model are visible as you type.
 
@@ -39,7 +41,7 @@ The question box is now the home screen. Choose a case, attach a PDF and start w
 
 ## Install on Windows
 
-1. Run [Mikashara.ai-Setup-1.2.0.exe](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/Mikashara.ai-Setup-1.2.0.exe). Review the [licensing and usage information](Mikashara.ai/installer/license.txt), choose the installation folder and finish setup. The installer is unsigned.
+1. Run [Mikashara.ai-Setup-1.2.1.exe](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.1/Mikashara.ai-Setup-1.2.1.exe). Review the [licensing and usage information](Mikashara.ai/installer/license.txt), choose the installation folder and finish setup. The installer is unsigned.
 2. Install and start [Ollama for Windows](https://ollama.com/download/windows). The app bundles its Python backend. Ollama and the models are separate downloads.
 3. In PowerShell, download the default chat and embedding models.
 
@@ -53,16 +55,16 @@ Open **Mikashara.ai** from the desktop or Start menu, create a local account, th
 <details>
 <summary>Verify the installer download</summary>
 
-Run this command from the folder containing the installer and compare the output with the [release checksum](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.0/SHA256SUMS.txt).
+Run this command from the folder containing the installer and compare the output with the [release checksum](https://github.com/manavdabhi/Mikashara.ai/releases/download/v1.2.1/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 ".\Mikashara.ai-Setup-1.2.0.exe"
+Get-FileHash -Algorithm SHA256 ".\Mikashara.ai-Setup-1.2.1.exe"
 ```
 
-Expected SHA-256 for v1.2.0
+Expected SHA-256 for v1.2.1
 
 ```text
-906f86fb674a1e96406dc56b04aaf15cdf2013b5a8c5d0f70a00d9ee3f81c295
+f748589e459caaff60da44230c92711d1b4187759d68511db58f0715db83667a
 ```
 
 </details>
@@ -129,4 +131,4 @@ See the [desktop build guide](Mikashara.ai/README.md) for packaging instructions
 
 Except where otherwise noted, original project material is licensed under the **[Apache License 2.0](LICENSE)**. See [NOTICE](NOTICE) for contributor attribution. Third-party libraries, datasets, sample media, externally sourced models and map/transit data retain their respective licenses and terms; Apache 2.0 does not relicense those materials.
 
-The desktop installer source includes Apache 2.0 and informational usage notes. Existing published installers are unchanged; rebuild the app to include the updated licensing files.
+The 1.2.1 Windows installer includes Apache 2.0, contributor credits and informational usage notes. Earlier release assets remain available under their original release tags.
