@@ -1,6 +1,7 @@
 {
   "name": "mikashara-ai",
-  "version": "1.2.1",
+  "version": "1.2.2",
+  "author": "Manav Dabhi",
   "private": true,
   "description": "Local legal document workspace",
   "main": "desktop/main.cjs",
@@ -31,7 +32,7 @@
     "productName": "Mikashara.ai",
     "afterPack": "desktop/after-pack.cjs",
     "directories": {
-      "output": "release/1.2.1"
+      "output": "release/1.2.2"
     },
     "files": [
       "desktop/**/*",

@@ -7,7 +7,10 @@ module.exports = async function afterPack(context) {
   const icon = path.join(context.packager.projectDir, 'assets', 'icon.ico');
   await rcedit(exe, {
     icon,
+    'file-version': context.packager.appInfo.version,
+    'product-version': context.packager.appInfo.version,
     'version-string': {
+      CompanyName: context.packager.appInfo.companyName,
       FileDescription: 'Mikashara.ai legal workspace',
       ProductName: 'Mikashara.ai',
       InternalName: 'Mikashara.ai',
